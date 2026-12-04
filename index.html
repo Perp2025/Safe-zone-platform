@@ -1,0 +1,792 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Safe-Zone connects people with compassionate peer support, trusted resources and qualified mental health professionals.">
+  <meta name="theme-color" content="#17112d">
+  <title>Safe-Zone | A Space Where You Belong</title>
+
+  <style>
+    :root {
+      --dark: #17112d;
+      --deep: #21183e;
+      --purple: #7955c8;
+      --lavender: #eee8ff;
+      --light: #faf9fd;
+      --white: #ffffff;
+      --text: #302b3b;
+      --muted: #706b7d;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    header {
+      background: var(--dark);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -.8px;
+    }
+
+    .logo span {
+      color: #bca5ff;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: #c9b8ff;
+    }
+
+    .nav-button {
+      background: #7955c8;
+      padding: 11px 19px;
+      border-radius: 25px;
+      font-weight: bold;
+    }
+
+    .menu-button {
+      display: none;
+      background: none;
+      color: white;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      background:
+        radial-gradient(circle at 80% 20%, #49316e 0%, transparent 35%),
+        linear-gradient(130deg, #17112d, #281b48 70%, #352358);
+      color: white;
+      padding: 105px 0 110px;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 750px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: #d4c5ff;
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.15);
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: clamp(43px, 7vw, 72px);
+      line-height: 1.12;
+      letter-spacing: -2px;
+      margin-bottom: 23px;
+    }
+
+    .hero h1 span {
+      color: #c3aaff;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #e1dced;
+      max-width: 620px;
+      margin-bottom: 32px;
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 14px 25px;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: .2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+    }
+
+    .button-primary {
+      background: #a98ae9;
+      color: #21183e;
+    }
+
+    .button-outline {
+      border: 1px solid #c9b8ff;
+      color: white;
+    }
+
+    .hero-note {
+      margin-top: 35px;
+      font-size: 13px;
+      color: #c7bed8;
+    }
+
+    /* GENERAL SECTIONS */
+
+    section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 45px;
+    }
+
+    .section-heading .tag {
+      color: var(--purple);
+      font-size: 13px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(30px, 5vw, 43px);
+      color: var(--dark);
+      line-height: 1.2;
+      margin: 12px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+    }
+
+    /* ABOUT */
+
+    .about {
+      background: white;
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .about-content h2 {
+      font-size: 36px;
+      line-height: 1.25;
+      color: var(--dark);
+      margin-bottom: 20px;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .about-panel {
+      background: var(--lavender);
+      padding: 38px;
+      border-radius: 22px;
+    }
+
+    .about-panel h3 {
+      color: var(--dark);
+      font-size: 23px;
+      margin-bottom: 15px;
+    }
+
+    .about-panel p {
+      color: #5c526e;
+    }
+
+    /* SERVICES */
+
+    .services {
+      background: var(--light);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 23px;
+    }
+
+    .service-card {
+      background: white;
+      padding: 30px;
+      border: 1px solid #eeeaf5;
+      border-radius: 18px;
+      transition: .2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(36,20,70,.08);
+    }
+
+    .service-icon {
+      width: 54px;
+      height: 54px;
+      background: var(--lavender);
+      color: var(--purple);
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      color: var(--dark);
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* HOW IT WORKS */
+
+    .how {
+      background: white;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      text-align: center;
+    }
+
+    .step-number {
+      width: 55px;
+      height: 55px;
+      background: var(--lavender);
+      color: var(--purple);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      font-size: 21px;
+      font-weight: bold;
+    }
+
+    .steps h3 {
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .steps p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* SAFEGUARDING */
+
+    .safety {
+      background: #f0ebfa;
+    }
+
+    .safety-box {
+      max-width: 850px;
+      margin: auto;
+      background: white;
+      border-left: 5px solid var(--purple);
+      padding: 35px;
+      border-radius: 12px;
+    }
+
+    .safety-box h2 {
+      color: var(--dark);
+      margin-bottom: 15px;
+      font-size: 28px;
+    }
+
+    .safety-box p {
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    /* FAQ */
+
+    .faq {
+      background: white;
+    }
+
+    .faq-list {
+      max-width: 780px;
+      margin: auto;
+    }
+
+    details {
+      padding: 20px 0;
+      border-bottom: 1px solid #eae6f1;
+    }
+
+    summary {
+      cursor: pointer;
+      color: var(--dark);
+      font-weight: bold;
+    }
+
+    details p {
+      color: var(--muted);
+      padding-top: 12px;
+    }
+
+    /* CONTACT CTA */
+
+    .contact {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+    }
+
+    .contact h2 {
+      font-size: clamp(30px, 5vw, 42px);
+      margin-bottom: 15px;
+    }
+
+    .contact p {
+      color: #d6cfe5;
+      max-width: 600px;
+      margin: 0 auto 25px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #100c20;
+      color: #c8bfd7;
+      padding: 35px 0;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    footer .logo {
+      color: white;
+      margin-bottom: 12px;
+    }
+
+    footer p {
+      margin: 7px 0;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 800px) {
+      .menu-button {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background: var(--dark);
+        padding: 25px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .hero {
+        padding: 80px 0;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#home" class="logo">Safe<span>-Zone</span></a>
+
+        <button class="menu-button" id="menuButton"
+          aria-label="Open navigation" aria-expanded="false">☰</button>
+
+        <div class="nav-links" id="navLinks">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#safety">Safety</a>
+          <a href="#faq">FAQs</a>
+          <a href="#contact" class="nav-button">Get in touch</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">A space where you belong</div>
+
+          <h1>You deserve to feel <span>heard.</span></h1>
+
+          <p>
+            Life can be difficult sometimes. You don't have to navigate
+            every challenge alone. Find compassionate support, trusted
+            resources and a welcoming space to take your next step.
+          </p>
+
+          <div class="button-group">
+            <a href="#services" class="button button-primary">
+              Explore support
+            </a>
+            <a href="#about" class="button button-outline">
+              Discover our mission
+            </a>
+          </div>
+
+          <div class="hero-note">
+            Compassion • Respect • Privacy • Hope
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-content">
+        <div>
+          <div class="section-heading" style="text-align:left;margin:0 0 20px;">
+            <div class="tag">Who we are</div>
+          </div>
+
+          <h2>A little support can make a meaningful difference.</h2>
+
+          <p>
+            Safe-Zone is being developed as an inclusive emotional
+            and personal support platform. We believe everyone deserves
+            dignity, understanding and access to appropriate support.
+          </p>
+
+          <p>
+            Our goal is to connect people with compassionate peer
+            supporters, qualified professionals and helpful resources
+            in a respectful environment.
+          </p>
+        </div>
+
+        <div class="about-panel">
+          <h3>Our promise</h3>
+          <p>
+            To encourage understanding, protect people's dignity,
+            promote responsible support and help individuals discover
+            appropriate pathways to care.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div class="tag">What we aim to offer</div>
+          <h2>Support that meets you where you are.</h2>
+          <p>
+            Different people need different kinds of support.
+            Our planned services are designed with that in mind.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="service-card">
+            <div class="service-icon">♡</div>
+            <h3>Peer Support</h3>
+            <p>
+              A compassionate listening space with trained peer
+              supporters who can offer understanding and encouragement.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">✦</div>
+            <h3>Professional Care</h3>
+            <p>
+              Pathways to appropriately qualified mental health
+              professionals for clinical support and care.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">◎</div>
+            <h3>Helpful Resources</h3>
+            <p>
+              Educational materials and practical information to
+              encourage personal wellbeing and informed decisions.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="how">
+      <div class="container">
+        <div class="section-heading">
+          <div class="tag">Your journey</div>
+          <h2>A simple path towards support.</h2>
+          <p>
+            Our planned experience is built around clarity,
+            respect and appropriate support.
+          </p>
+        </div>
+
+        <div class="steps">
+          <div>
+            <div class="step-number">1</div>
+            <h3>Explore</h3>
+            <p>
+              Discover available resources and understand
+              the types of support offered.
+            </p>
+          </div>
+
+          <div>
+            <div class="step-number">2</div>
+            <h3>Find your pathway</h3>
+            <p>
+              Identify whether peer support, professional care
+              or educational resources are appropriate.
+            </p>
+          </div>
+
+          <div>
+            <div class="step-number">3</div>
+            <h3>Take your next step</h3>
+            <p>
+              Connect through the appropriate support pathway
+              when the platform's services become available.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="safety" id="safety">
+      <div class="container">
+        <div class="safety-box">
+          <h2>Your safety matters.</h2>
+
+          <p>
+            Safe-Zone is being designed with privacy, safeguarding
+            and responsible support at its foundation.
+          </p>
+
+          <p>
+            Children and teenagers will require age-appropriate
+            safeguarding arrangements, suitable consent procedures
+            and trained oversight. Adult and minor services will
+            have separate protections.
+          </p>
+
+          <p>
+            Peer supporters are not substitutes for qualified
+            healthcare professionals. They cannot diagnose conditions
+            or prescribe treatment.
+          </p>
+
+          <p>
+            <strong>Need urgent help?</strong> Safe-Zone is not an
+            emergency service and is not monitored for crisis requests.
+            If you or someone else is in immediate danger, contact
+            local emergency services, visit the nearest emergency
+            department or reach a trusted person nearby.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="container">
+        <div class="section-heading">
+          <div class="tag">Frequently asked questions</div>
+          <h2>Things you may want to know.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>What is Safe-Zone?</summary>
+            <p>
+              Safe-Zone is a developing platform intended to connect
+              people with compassionate support and appropriate resources.
+            </p>
+          </details>
+
+          <details>
+            <summary>Will support be free?</summary>
+            <p>
+              We plan to offer selected free resources and support
+              alongside paid services. Any charges will be clearly
+              communicated before a service is booked.
+            </p>
+          </details>
+
+          <details>
+            <summary>Can I speak with a qualified professional?</summary>
+            <p>
+              Our planned professional-care pathway will connect users
+              with appropriately qualified professionals, subject to
+              verification and applicable local requirements.
+            </p>
+          </details>
+
+          <details>
+            <summary>Is Safe-Zone available for children?</summary>
+            <p>
+              We intend to develop a separate safeguarded pathway
+              for minors before accepting registrations from children.
+            </p>
+          </details>
+
+          <details>
+            <summary>Can I send a private message right now?</summary>
+            <p>
+              Private accounts and messaging are not available yet.
+              This public website is currently an introductory prototype.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2>You don't have to figure everything out alone.</h2>
+
+        <p>
+          Safe-Zone is growing towards a future where compassionate
+          support and appropriate care are easier to find.
+        </p>
+
+        <a href="#home" class="button button-primary">
+          Explore Safe-Zone
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="logo">Safe<span>-Zone</span></div>
+
+      <p>A safe space. A listening ear. A new beginning.</p>
+
+      <p>
+        &copy; <span id="year"></span> Safe-Zone.
+        All rights reserved.
+      </p>
+
+      <p>Currently under development.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    menuButton.addEventListener("click", function () {
+      const isOpen = navLinks.classList.toggle("active");
+      menuButton.setAttribute("aria-expanded", isOpen);
+      menuButton.textContent = isOpen ? "✕" : "☰";
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(function(link) {
+      link.addEventListener("click", function() {
+        navLinks.classList.remove("active");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.textContent = "☰";
+      });
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
