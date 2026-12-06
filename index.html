@@ -786,7 +786,22 @@
 
     document.getElementById("year").textContent =
       new Date().getFullYear();
-  </script>
+  </script><!-- Supabase JavaScript Library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Safe-Zone Supabase Connection -->
+<script>
+  const SUPABASE_URL = "https://mjaeyagsnhnpafgqfvge.supabase.co";
+
+  const SUPABASE_KEY = "sb_publishable_n97m3u2kfTRePM4pDp2T0w_DUXxN2QV";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  console.log("Safe-Zone Supabase connection initialized!");
+</script>
 
 </body>
 </html>
