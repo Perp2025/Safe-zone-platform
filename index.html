@@ -801,7 +801,36 @@
   );
 
   console.log("Safe-Zone Supabase connection initialized!");
-</script>
+async function resetSafeZonePassword() {
+  const newPassword = document.getElementById('new-password').value;
+  const confirmPassword = document.getElementById('confirm-password').value;
+  const message = document.getElementById('reset-message');
+
+  if (newPassword.length < 8) {
+    message.textContent = 'Password must be at least 8 characters.';
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+    message.textContent = 'Passwords do not match.';
+    return;
+  }
+
+  const { data, error } = await supabaseClient.auth.updateUser({
+    password: newPassword
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = 'Your password has been updated successfully!';
+}supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (event === 'PASSWORD_RECOVERY' && session) {
+    document.getElementById('password-reset').style.display = 'block';
+  }
+});</script>
 <!-- SAFE-ZONE PASSWORD RESET -->
 <section id="password-reset" style="display:none; min-height:100vh; padding:40px 20px; background:#17112d; color:white; text-align:center;">
 
