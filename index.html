@@ -826,7 +826,9 @@ async function resetSafeZonePassword() {
   }
 
   message.textContent = 'Your password has been updated successfully!';
-}supabaseClient.auth.onAuthStateChange((event, session) => {
+}
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
   if (event === 'PASSWORD_RECOVERY' && session) {
     document.getElementById('password-reset').style.display = 'block';
   }
