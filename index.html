@@ -802,6 +802,39 @@
 
   console.log("Safe-Zone Supabase connection initialized!");
 </script>
+<!-- SAFE-ZONE PASSWORD RESET -->
+<section id="password-reset" style="display:none; min-height:100vh; padding:40px 20px; background:#17112d; color:white; text-align:center;">
 
+  <div style="max-width:420px; margin:80px auto; padding:30px; background:#251d40; border-radius:18px;">
+
+    <h2>Reset Your Password</h2>
+
+    <p>Choose a new secure password for your Safe-Zone account.</p>
+
+    <input
+      type="password"
+      id="new-password"
+      placeholder="Enter new password"
+      style="width:100%; padding:14px; margin:12px 0; border-radius:8px;"
+    >
+
+    <input
+      type="password"
+      id="confirm-password"
+      placeholder="Confirm new password"
+      style="width:100%; padding:14px; margin:12px 0; border-radius:8px;"
+    >
+
+    <button
+      onclick="resetSafeZonePassword()"
+      style="width:100%; padding:14px; background:#a78bfa; border:0; border-radius:8px; font-weight:bold; cursor:pointer;"
+    >
+      Reset Password
+    </button>
+
+    <p id="reset-message"></p>
+
+  </div>
+</section>
 </body>
 </html>
