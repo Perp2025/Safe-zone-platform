@@ -828,11 +828,31 @@ window.resetSafeZonePassword = async function() {
   message.textContent = 'Your password has been updated successfully!';
 }
 
-supabaseClient.auth.onAuthStateChange((event, session) => {
-  if (event === 'PASSWORD_RECOVERY' && session) {
-    document.getElementById('password-reset').style.display = 'block';
+function showPasswordResetForm() {
+  const resetSection = document.getElementById('password-reset');
+
+  if (resetSection) {
+    resetSection.style.display = 'block';
   }
-});</script>
+}
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  console.log('Safe-Zone authentication event:', event);
+
+  if (event === 'PASSWORD_RECOVERY' && session) {
+    if (document.readyState === 'loading') {
+      document.addEventListener(
+        'DOMContentLoaded',
+        showPasswordResetForm,
+        { once: true }
+      );
+    } else {
+      showPasswordResetForm();
+    }
+  }
+});
+
+</script>
 <!-- SAFE-ZONE PASSWORD RESET -->
 <section id="password-reset" style="display:none; min-height:100vh; padding:40px 20px; background:#17112d; color:white; text-align:center;">
 
