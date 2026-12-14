@@ -493,7 +493,8 @@
           <a href="#services">Services</a>
           <a href="#safety">Safety</a>
           <a href="#faq">FAQs</a>
-          <a href="#contact" class="nav-button">Get in touch</a>
+          <a href="#contact">Get in touch</a>
+<a href="#login" class="nav-button">Log In</a>
         </div>
       </nav>
     </div>
@@ -734,6 +735,65 @@
       </div>
     </section>
 
+  <!-- SAFE-ZONE LOGIN SECTION -->
+<section id="login" style="background:#f0ebfa; padding:85px 20px;">
+
+  <div style="max-width:450px; margin:auto; background:white; padding:35px; border-radius:20px; box-shadow:0 10px 30px rgba(36,20,70,.08);">
+
+    <h2 style="color:#17112d; text-align:center; margin-bottom:10px;">
+      Welcome Back
+    </h2>
+
+    <p style="text-align:center; color:#706b7d; margin-bottom:25px;">
+      Log in to your Safe-Zone account.
+    </p>
+
+    <label for="login-email">Email Address</label>
+    <input
+      type="email"
+      id="login-email"
+      placeholder="Enter your email"
+      autocomplete="email"
+      required
+      style="width:100%; padding:14px; margin:8px 0 18px; border:1px solid #ddd; border-radius:8px;"
+    >
+
+    <label for="login-password">Password</label>
+    <input
+      type="password"
+      id="login-password"
+      placeholder="Enter your password"
+      autocomplete="current-password"
+      required
+      style="width:100%; padding:14px; margin:8px 0 12px; border:1px solid #ddd; border-radius:8px;"
+    >
+
+    <label style="display:flex; align-items:center; gap:8px; margin-bottom:20px;">
+      <input type="checkbox" id="show-login-password">
+      Show password
+    </label>
+
+    <button
+      type="button"
+      onclick="loginSafeZoneUser()"
+      style="width:100%; padding:14px; background:#7955c8; color:white; border:0; border-radius:25px; font-weight:bold; cursor:pointer;"
+    >
+      Log In
+    </button>
+
+    <p id="login-message" role="status" aria-live="polite"
+      style="text-align:center; margin-top:15px; color:#706b7d;">
+    </p>
+
+    <p style="text-align:center; margin-top:18px;">
+      <a href="#password-reset" style="color:#7955c8;">
+        Forgot your password?
+      </a>
+    </p>
+
+  </div>
+</section>
+
     <section class="contact" id="contact">
       <div class="container">
         <h2>You don't have to figure everything out alone.</h2>
@@ -801,6 +861,38 @@
   );
 
   console.log("Safe-Zone Supabase connection initialized!");
+  
+window.loginSafeZoneUser = async function() {
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  const message = document.getElementById('login-message');
+
+  if (!email || !password) {
+    message.textContent = 'Please enter your email and password.';
+    return;
+  }
+
+  message.textContent = 'Logging in...';
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = 'Login successful! Welcome to Safe-Zone.';
+};
+
+document.getElementById('show-login-password').addEventListener('change', function() {
+  const passwordInput = document.getElementById('login-password');
+
+  passwordInput.type = this.checked ? 'text' : 'password';
+});
+
 window.resetSafeZonePassword = async function() {
   const newPassword = document.getElementById('new-password').value;
   const confirmPassword = document.getElementById('confirm-password').value;
