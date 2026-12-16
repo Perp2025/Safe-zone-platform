@@ -885,16 +885,7 @@ window.loginSafeZoneUser = async function() {
   }
 
   message.textContent = 'Login successful! Welcome to Safe-Zone.';
-
-  document.getElementById('login').style.display = 'none';
-  document.getElementById('client-dashboard').style.display = 'block';
-
-  document.getElementById('client-email').textContent =
-    'Logged in as: ' + data.user.email;
-
-  document.getElementById('client-dashboard').scrollIntoView();
-};
-
+window.location.href = 'client-dashboard.html';
 window.logoutSafeZoneUser = async function() {
   const { error } = await supabaseClient.auth.signOut();
 
@@ -1000,69 +991,6 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     <p id="reset-message"></p>
 
   </div>
-</section>
-<!-- SAFE-ZONE CLIENT DASHBOARD -->
-<section id="client-dashboard" style="display:none; min-height:100vh; background:#f5f1fc; padding:40px 20px;">
-
-  <div style="max-width:1100px; margin:auto;">
-
-    <header style="background:#17112d; color:white; padding:30px; border-radius:18px; margin-bottom:30px;">
-
-      <h1 style="margin:0 0 10px;">Welcome to Safe-Zone 💜</h1>
-
-      <p style="margin:0; color:#ddd2f5;">
-        A safe space for support, connection and personal growth.
-      </p>
-
-      <p id="client-email" style="margin-top:15px; font-size:14px;"></p>
-
-      <button
-        onclick="logoutSafeZoneUser()"
-        style="margin-top:15px; padding:12px 22px; background:#a78bfa; color:white; border:0; border-radius:20px; cursor:pointer;">
-        Log Out
-      </button>
-    </header>
-
-    <h2 style="color:#17112d;">Your Dashboard</h2>
-
-    <p style="color:#706b7d;">
-      Your personal support space starts here.
-    </p>
-
-    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; margin-top:25px;">
-
-      <div style="background:white; padding:25px; border-radius:15px;">
-        <h3 style="color:#7955c8;">My Profile</h3>
-        <p>View and manage your personal account information.</p>
-      </div>
-
-      <div style="background:white; padding:25px; border-radius:15px;">
-        <h3 style="color:#7955c8;">Appointments</h3>
-        <p>View and manage your support appointments.</p>
-      </div>
-
-      <div style="background:white; padding:25px; border-radius:15px;">
-        <h3 style="color:#7955c8;">Messages</h3>
-        <p>Your private support conversations.</p>
-      </div>
-
-      <div style="background:white; padding:25px; border-radius:15px;">
-        <h3 style="color:#7955c8;">Support Resources</h3>
-        <p>Explore helpful information and wellbeing resources.</p>
-      </div>
-
-    </div>
-
-    <div style="margin-top:30px; background:white; padding:25px; border-radius:15px;">
-      <h3 style="color:#17112d;">Your Safe Space</h3>
-      <p>
-        You deserve to be heard, respected and supported.
-        Safe-Zone is here to help you access appropriate support.
-      </p>
-    </div>
-
-  </div>
-
 </section>
 </body>
 </html>
